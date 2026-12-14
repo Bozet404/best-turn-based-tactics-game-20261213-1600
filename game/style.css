@@ -1,0 +1,164 @@
+/* SALTWARDEN — bright salt-flat UI: warm paper panels, teal wardens,
+   rust-red raiders, everything readable when shrunk to a contact sheet. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 42%, #99f6e4 100%);
+  color: #1c1917;
+  min-height: 100vh;
+}
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 2px solid #92400e; border-radius: 9px;
+  background: #fffbeb; color: #78350f; padding: 6px 11px;
+}
+button:hover:not(:disabled) { background: #fde68a; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: #0f766e; border-color: #134e4a; color: #ecfdf5; }
+button.primary:hover:not(:disabled) { background: #14b8a6; }
+button.armed { background: #dc2626; border-color: #7f1d1d; color: #fff; }
+
+#topbar {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 6px 14px; background: rgba(255, 251, 235, 0.92);
+  border-bottom: 3px solid #b45309;
+}
+#brand { display: flex; align-items: center; gap: 10px; }
+#brand-mark {
+  font-size: 24px; width: 42px; height: 42px; display: grid; place-items: center;
+  background: #0f766e; color: #fef3c7; border-radius: 14px; border: 3px solid #134e4a;
+}
+#brand h1 { margin: 0; font-size: 23px; letter-spacing: 2.5px; color: #134e4a; }
+#brand p { margin: 0; font-size: 12.5px; font-weight: 600; color: #92400e; }
+#top-stats { display: flex; gap: 10px; margin-left: auto; }
+.stat {
+  background: #fff; border: 2px solid #d6d3d1; border-radius: 10px;
+  padding: 3px 9px; text-align: center; min-width: 80px;
+}
+.stat span { display: block; font-size: 14.5px; font-weight: 900; }
+.stat label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #78716c; }
+.stat.ward { border-color: #0f766e; } .stat.ward span { color: #0f766e; }
+.stat.brine { border-color: #b91c1c; } .stat.brine span { color: #b91c1c; }
+#top-buttons { display: flex; gap: 7px; flex-wrap: wrap; }
+#top-buttons button { font-size: 12px; padding: 5px 8px; }
+
+#layout {
+  display: grid; grid-template-columns: 242px minmax(0, 1fr) 274px;
+  gap: 11px; padding: 10px 12px; align-items: start;
+  max-width: 1560px; margin: 0 auto;
+}
+.panel {
+  background: rgba(255, 251, 235, 0.96); border: 2.5px solid #b45309;
+  border-radius: 14px; padding: 10px 12px;
+  box-shadow: 0 4px 14px rgba(120, 53, 15, 0.18);
+}
+.panel h2 { margin: 0 0 6px; font-size: 16.5px; color: #134e4a; }
+.panel h3 {
+  margin: 10px 0 6px; font-size: 12px; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #92400e;
+}
+.panel h3 .hint { text-transform: none; letter-spacing: 0; color: #a8a29e; font-weight: 600; }
+#objective { margin: 0; font-size: 13.5px; line-height: 1.45; font-weight: 600; }
+
+#turn-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#turn-order li {
+  display: flex; align-items: center; gap: 7px; padding: 2.5px 7px;
+  border-radius: 9px; background: #fff; border: 2px solid #e7e5e4;
+  font-size: 13px; font-weight: 700;
+}
+#turn-order li .chip {
+  width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-weight: 900; font-size: 13px; flex: none;
+}
+#turn-order li .who { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#turn-order li .hp { font-size: 11.5px; color: #57534e; font-weight: 800; }
+#turn-order li.active { border-color: #facc15; background: #fef9c3; box-shadow: 0 0 0 2px #eab308 inset; }
+#turn-order li.done { opacity: 0.45; }
+#turn-order li.dead { opacity: 0.35; text-decoration: line-through; }
+#turn-order li .tag { font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px; }
+#turn-order li .tag.ward { background: #ccfbf1; color: #115e59; }
+#turn-order li .tag.brine { background: #fee2e2; color: #991b1b; }
+
+#legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; }
+#legend .sw {
+  display: inline-block; width: 16px; height: 16px; border-radius: 4px;
+  margin-right: 8px; vertical-align: -3px; border: 1.5px solid rgba(0,0,0,0.25);
+}
+.sw.marsh { background: #9fc98f; } .sw.dune { background: #f7c873; }
+.sw.pool { background: #8fd0d8; } .sw.reef { background: #b08968; }
+.sw.cause { background: #e8cf9c; }
+
+#board-wrap { position: relative; }
+#board {
+  width: 100%; height: auto; display: block; border-radius: 14px;
+  border: 3.5px solid #92400e; background: #f2dfae;
+  box-shadow: 0 8px 24px rgba(120, 53, 15, 0.3); cursor: pointer;
+}
+#banner {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 3; pointer-events: none; white-space: nowrap;
+  background: rgba(19, 78, 74, 0.94); color: #fef3c7;
+  font-size: 21px; font-weight: 900; letter-spacing: 1px;
+  padding: 8px 22px; border-radius: 99px; border: 2.5px solid #facc15;
+}
+#banner.enemy { background: rgba(127, 29, 29, 0.94); }
+#board-footer {
+  display: flex; justify-content: space-between; gap: 12px; margin-top: 7px;
+  font-size: 13px; font-weight: 700; color: #57534e;
+}
+#tile-readout { color: #134e4a; white-space: nowrap; }
+
+#unit-card { background: #fff; border: 2px solid #e7e5e4; border-radius: 11px; padding: 10px 12px; }
+#unit-card .head { display: flex; align-items: center; gap: 10px; }
+#unit-card .chip {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-weight: 900; font-size: 20px; flex: none; border: 2.5px solid rgba(0,0,0,0.3);
+}
+#unit-card .name { font-size: 16.5px; font-weight: 900; line-height: 1.15; }
+#unit-card .cls { font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: 0.8px; }
+#unit-card .blurb { font-size: 12.5px; color: #44403c; margin: 7px 0; line-height: 1.4; }
+#unit-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; font-size: 13px; font-weight: 700; }
+#unit-card .grid b { color: #134e4a; }
+.hpbar { height: 13px; background: #e7e5e4; border-radius: 99px; overflow: hidden; margin: 7px 0 3px; border: 1.5px solid #a8a29e; }
+.hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); }
+.status-line { font-size: 12px; font-weight: 800; color: #166534; min-height: 15px; }
+
+#actions { display: grid; gap: 7px; }
+#actions button { text-align: left; padding: 6px 10px; font-size: 13px; line-height: 1.35; }
+#actions button small { display: block; font-weight: 600; color: #57534e; font-size: 12px; }
+#actions button.armed small { color: #fee2e2; }
+#forecast {
+  margin-top: 10px; background: #1c1917; color: #fef3c7; border-radius: 11px;
+  padding: 8px 11px; font-size: 12.8px; line-height: 1.42; border: 2px solid #facc15;
+}
+#forecast b { color: #fde68a; }
+#forecast .big { font-size: 17px; font-weight: 900; }
+#forecast .lethal { color: #f87171; font-weight: 900; }
+#turn-buttons { display: grid; grid-template-columns: 1fr 1.35fr; gap: 7px; margin-top: 10px; }
+#btn-wait { background: #0f766e; border-color: #134e4a; color: #ecfdf5; }
+#btn-wait:hover:not(:disabled) { background: #14b8a6; }
+
+#log { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; }
+#log li { background: #fff; border-left: 4px solid #d6d3d1; border-radius: 6px; padding: 4px 8px; }
+#log li.ward { border-left-color: #0f766e; }
+#log li.brine { border-left-color: #b91c1c; }
+#log li.system { border-left-color: #eab308; background: #fef9c3; }
+
+#overlay, #help {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  background: rgba(28, 25, 23, 0.55);
+}
+#overlay[hidden], #help[hidden] { display: none; }
+#overlay-card, #help-card {
+  background: #fffbeb; border: 3.5px solid #b45309; border-radius: 18px;
+  padding: 26px 34px; max-width: 560px; width: calc(100% - 40px);
+  text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,0.4);
+}
+#help-card { text-align: left; max-width: 640px; }
+#overlay-card h2, #help-card h2 { margin: 0 0 10px; font-size: 32px; letter-spacing: 1px; color: #134e4a; }
+#overlay-text { font-size: 15.5px; line-height: 1.55; font-weight: 600; }
+#overlay-stats { display: flex; gap: 10px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+#overlay-stats .stat { min-width: 104px; }
+#overlay-button, #help-close { font-size: 16px; padding: 10px 22px; }
+#help-card p, #help-card li { font-size: 14.5px; line-height: 1.55; }

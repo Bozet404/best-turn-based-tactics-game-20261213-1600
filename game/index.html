@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALTWARDEN — Tidegate Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-mark">⚓</div>
+    <div>
+      <h1>SALTWARDEN</h1>
+      <p>Tidegate Tactics · turn-based tactics on the salt flats</p>
+    </div>
+  </div>
+  <div id="top-stats">
+    <div class="stat"><span id="stat-map">Map 1/2</span><label>campaign</label></div>
+    <div class="stat"><span id="stat-round">Round 1</span><label>initiative</label></div>
+    <div class="stat ward"><span id="stat-ward">5 wardens</span><label>your squad</label></div>
+    <div class="stat brine"><span id="stat-brine">7 raiders</span><label>enemy force</label></div>
+  </div>
+  <div id="top-buttons">
+    <button id="btn-help" type="button">? Help (H)</button>
+    <button id="btn-sound" type="button">🔊 Sound (M)</button>
+    <button id="btn-restart" type="button">↺ Restart map (R)</button>
+    <button id="btn-campaign" type="button">⚑ New campaign</button>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="left-panel" class="panel">
+    <h2 id="map-title">Map 1 — The Tidegate Causeway</h2>
+    <p id="objective"></p>
+    <h3>Turn order <span class="hint">fastest first</span></h3>
+    <ol id="turn-order"></ol>
+    <h3>Terrain</h3>
+    <ul id="legend">
+      <li><i class="sw marsh"></i>Marsh reeds — move cost 2, +20 cover</li>
+      <li><i class="sw dune"></i>Dune crest — +10 hit, +1 ranged reach</li>
+      <li><i class="sw pool"></i>Tide pool — heals 3 at turn start</li>
+      <li><i class="sw reef"></i>Reef rock — blocks move &amp; sight</li>
+      <li><i class="sw cause"></i>Causeway — open ground, no cover</li>
+    </ul>
+  </aside>
+
+  <section id="board-wrap">
+    <div id="banner" hidden></div>
+    <canvas id="board" width="832" height="576" aria-label="Tactics board"></canvas>
+    <div id="board-footer">
+      <span id="hint-line">Click a blue tile to move · red tile = weapon range · click a raider to attack</span>
+      <span id="tile-readout"></span>
+    </div>
+  </section>
+
+  <aside id="right-panel" class="panel">
+    <h3>Active unit</h3>
+    <div id="unit-card"></div>
+    <h3>Actions</h3>
+    <div id="actions"></div>
+    <div id="forecast" hidden></div>
+    <div id="turn-buttons">
+      <button id="btn-undo" type="button">↩ Undo move (U)</button>
+      <button id="btn-wait" type="button">⏭ Wait / end turn (E)</button>
+    </div>
+    <h3>Battle log</h3>
+    <ul id="log"></ul>
+  </aside>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <div id="overlay-stats"></div>
+    <button id="overlay-button" type="button"></button>
+  </div>
+</div>
+
+<div id="help" hidden>
+  <div id="help-card">
+    <h2>How to play SALTWARDEN</h2>
+    <p>Five Saltwardens hold the salt flats against brine raiders across two maps.
+       Units act in <b>initiative order</b> (fastest first, shown left). On a warden's
+       turn: <b>move</b> once (blue tiles), then <b>attack or use an ability</b> — or
+       attack first and still move. Defeat every raider to clear the map; lose all
+       five wardens and the raid wins.</p>
+    <ul>
+      <li><b>Mouse:</b> hover for a damage forecast, click blue to move, click a raider in red range to attack.</li>
+      <li><b>Keys:</b> arrows/WASD move the gold cursor, Enter/Space confirms a tile, 1 = weapon, 2 = ability, Esc cancels targeting, U undo move, E end turn, H help, M mute, R restart map.</li>
+      <li><b>Forecast:</b> hit %, damage, crit and counterattack are shown before you commit, with cover and high-ground reasons.</li>
+      <li><b>Terrain matters:</b> marsh gives cover, dunes extend ranged weapons, tide pools heal, reef blocks sight lines.</li>
+      <li><b>Abilities</b> have cooldowns: Shield Wall, Piercing Gaff, Scatter Stones, Mend, Salt Bomb. Area abilities hurt friends too.</li>
+      <li>Survivors heal half their missing HP between maps. The Hull Brute is armoured — pierce it, bomb it, or focus it down.</li>
+    </ul>
+    <button id="help-close" type="button">Back to the flats</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
